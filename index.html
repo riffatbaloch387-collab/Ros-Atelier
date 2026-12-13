@@ -1,0 +1,553 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rosé Atelier</title>
+<meta name="claude:search" content="Single-page scrolling website for a luxury makeup studio called Rosé Atelier. Blush pink, rose gold and cream, with a scroll-controlled video hero of a rose-gold compact opening in swirling pink powder, a scroll story where a lipstick and a brush emerge from the compact, nail polish and lipstick product films, plus Services, Gallery, Styles and Offers sections and a Book Now form. Works like a beauty salon or bridal makeup artist landing page, on phone and desktop.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout concept: one long editorial scroll. Centered hero with orbiting products, then alternating wide sections on cream and blush grounds. */
+:root{
+  --cream:#fbf3ea; --cream-2:#f5e8da; --blush:#f6dcd9; --blush-deep:#e9b7ba;
+  --rose:#b76e79; --rose-dark:#8f4b57; --gold-1:#f0c9b4; --gold-2:#c98a7b; --gold-3:#a96a60;
+  --ink:#3b2328; --muted:#7b5c60; --line:rgba(183,110,121,.28);
+  --display:"Cormorant Garamond","Times New Roman",serif; --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;font-weight:400;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--cream)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose-dark);font-weight:500}
+:focus-visible{outline:2px solid var(--rose-dark);outline-offset:3px}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(251,243,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.top.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(143,75,87,.45)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font-family:var(--display);font-size:1.7rem;font-weight:600;text-decoration:none;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:var(--body);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-dark);font-weight:500}
+nav.links{display:flex;align-items:center;gap:30px}
+nav.links a{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
+nav.links a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--rose);transition:right .35s}
+nav.links a:not(.btn):hover::after{right:0}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:999px;width:44px;height:44px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor;transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-size:.8rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:0;border-radius:999px;padding:15px 30px;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--gold-3),var(--rose) 45%,var(--gold-2) 70%,var(--rose-dark));background-size:200% 100%;box-shadow:0 12px 26px -12px rgba(143,75,87,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:background-position .6s,transform .25s,box-shadow .25s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(143,75,87,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.small{padding:11px 22px;font-size:.72rem}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--rose)}
+.btn.ghost:hover{background:var(--blush)}
+
+/* Hero: scroll runway, video scrubs with scroll */
+.hero{position:relative;height:240vh;height:240svh;background:linear-gradient(100deg,var(--cream) 30%,#f1d9cd)}
+.hero-stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px - env(safe-area-inset-top,0px));height:calc(100svh - 68px - env(safe-area-inset-top,0px));overflow:hidden;display:flex;align-items:center}
+.hero-media{position:absolute;top:0;right:0;bottom:0;width:74%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%)}
+.hero-media video{display:block;width:100%;height:100%;object-fit:cover}
+.hero .wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding-block:40px}
+.hero .wrap>*{max-width:min(520px,100%)}
+.hero h1{font-size:clamp(2.9rem,6.4vw,5.5rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:400;background:linear-gradient(110deg,var(--gold-3),var(--rose) 40%,var(--gold-1) 60%,var(--rose-dark));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shimmer 7s ease-in-out infinite}
+.hero p.lede{color:var(--muted);font-size:1.08rem;font-weight:300}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero .meta span::before{content:"✦";color:var(--rose);margin-right:10px;font-size:.7rem}
+.cue{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));bottom:22px;display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose-dark);transition:opacity .5s}
+.cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--rose),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+.cue.gone{opacity:0}
+@keyframes cue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes shimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes rise{from{transform:translateY(26px);opacity:.01}to{transform:none;opacity:1}}
+.hero .wrap>*{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+
+/* Marquee */
+.marquee{background:var(--ink);color:var(--gold-1);overflow:hidden;padding:15px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:46px;animation:slide 38s linear infinite;font-family:var(--display);font-style:italic;font-size:1.35rem}
+.marquee span::after{content:"✦";margin-left:46px;font-size:.8rem;color:var(--rose)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding-block:104px}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:52px;max-width:640px}
+.head h2{font-size:clamp(2.3rem,5vw,3.8rem)}
+.head p{color:var(--muted);font-weight:300;font-size:1.05rem}
+.head.center{margin-inline:auto;text-align:center;align-items:center}
+.reveal{transform:translateY(34px);opacity:.55;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+.reveal.in{transform:none;opacity:1}
+
+/* Scroll story: compact opens, lipstick and brush emerge */
+.story{padding:0;height:300vh;height:300svh;background:linear-gradient(180deg,#f9e6e1,var(--blush) 55%,var(--cream))}
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px - env(safe-area-inset-top,0px));height:calc(100svh - 68px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden}
+.caps{position:relative;height:150px}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.cap.on,.cap:first-child{opacity:1;transform:none}
+.caps.js .cap:first-child:not(.on){opacity:0;transform:translateY(14px)}
+.cap h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
+.cap p{color:var(--muted);font-weight:300;max-width:44ch}
+.deck{position:relative;width:min(1100px,100%);height:clamp(300px,44svh,400px);margin:0 auto}
+.vc{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:16/9;margin:0;border-radius:20px;overflow:hidden;background:var(--blush-deep);box-shadow:0 34px 60px -30px rgba(143,75,87,.75),0 0 0 1px rgba(255,255,255,.5) inset;will-change:transform,opacity}
+.vc video{display:block;width:100%;height:100%;object-fit:cover}
+.vc figcaption{position:absolute;left:14px;bottom:12px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(59,35,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.vc.cmp{z-index:3;transform:translate(-50%,-50%)}
+.vc.lip{z-index:2;transform:translate(-50%,-50%) translate(-108%,14%) rotate(-3deg)}
+.vc.brs{z-index:1;transform:translate(-50%,-50%) translate(108%,-14%) rotate(3deg)}
+
+/* Collection: individual product films */
+#collection{background:var(--cream-2)}
+.coll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.pc{background:#fff9f4;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pc:hover{transform:translateY(-8px);box-shadow:0 36px 56px -32px rgba(143,75,87,.6)}
+.pc .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--blush-deep)}
+.pc .media video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .media video{transform:scale(1.06)}
+.pc .tagc{position:absolute;left:18px;top:18px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(59,35,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px}
+.pc .body{padding:28px 30px 32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pc h3{font-size:2.1rem}
+.pc p{color:var(--muted);font-weight:300}
+.pc .used{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-dark);padding-top:12px;border-top:1px dashed var(--line);align-self:stretch}
+
+/* Services */
+#services{background:var(--cream)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;background:#fff9f4;border:1px solid var(--line);border-radius:22px;padding:34px 30px 30px;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s;overflow:hidden}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(143,75,87,.55);border-color:var(--rose)}
+.card .ic{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,var(--blush),var(--blush-deep));display:grid;place-items:center;color:var(--rose-dark)}
+.card .ic svg{width:26px;height:26px}
+.card h3{font-size:1.8rem}
+.card p{color:var(--muted);font-weight:300;font-size:.98rem}
+.card .row{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dark)}
+
+/* Gallery */
+#gallery{background:linear-gradient(180deg,var(--blush),#f9e6e1)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;grid-auto-rows:150px}
+.tile{position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;padding:20px;color:#fff;isolation:isolate;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:scale(1.02) rotate(-.4deg)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g);transition:transform .8s}
+.tile:hover::before{transform:scale(1.12)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(59,35,40,.62))}
+.tile h3{font-size:1.55rem;color:#fff}
+.tile small{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.9;margin-bottom:4px}
+.tile .chips{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.tile .chips i{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:var(--c)}
+.tile .face{position:absolute;z-index:-1;left:50%;top:30%;width:48%;max-width:170px;aspect-ratio:3/4;transform:translate(-50%,-14%);border-radius:50% 50% 46% 46%/42% 42% 58% 58%;background:radial-gradient(circle at 50% 70%,var(--lip) 0 7%,transparent 7.5%),radial-gradient(ellipse at 30% 40%,var(--eye) 0 9%,transparent 9.5%),radial-gradient(ellipse at 70% 40%,var(--eye) 0 9%,transparent 9.5%),radial-gradient(circle at 50% 50%,var(--skin),var(--skin2));opacity:.92}
+.t1{grid-column:span 5;grid-row:span 3}.t2{grid-column:span 4;grid-row:span 2}.t3{grid-column:span 3;grid-row:span 2}
+.t4{grid-column:span 3;grid-row:span 2}.t5{grid-column:span 4;grid-row:span 2}.t6{grid-column:span 5;grid-row:span 1}
+.t1{--g:linear-gradient(155deg,#d68d98,#f0c0b4 55%,#fbe2d0)}
+.t2{--g:linear-gradient(200deg,#8f4b57,#c9707f 60%,#e8aab0)}
+.t3{--g:linear-gradient(160deg,#f6d8cf,#e7b2a6)}
+.t4{--g:linear-gradient(170deg,#c9a0a8,#9a6a7a)}
+.t5{--g:linear-gradient(135deg,#f3cfa6,#d9917a 60%,#b76e79)}
+.t6{--g:linear-gradient(100deg,#b76e79,#e9b7ba 70%,#fbe2d0)}
+
+/* Styles */
+#styles{background:var(--cream)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.tab{font-family:var(--body);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tab:hover{border-color:var(--rose)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--gold-1);border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center;background:#fff9f4;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px);animation:rise .7s both}
+.panel[hidden]{display:none}
+.swatch{aspect-ratio:5/4;max-width:100%;border-radius:20px;background:var(--sw);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.swatch::after{content:"";position:absolute;width:60%;aspect-ratio:1;right:-12%;top:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
+.swatch .shades{position:absolute;left:20px;bottom:20px;display:flex;gap:10px;flex-wrap:wrap;z-index:1}
+.swatch .shades span{display:flex;align-items:center;gap:8px;background:rgba(255,249,244,.92);color:var(--ink);padding:6px 12px 6px 6px;border-radius:999px;font-size:.72rem;letter-spacing:.06em}
+.swatch .shades i{width:18px;height:18px;border-radius:50%;background:var(--c)}
+.panel h3{font-size:2.6rem;margin-bottom:14px}
+.panel p{color:var(--muted);font-weight:300;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.facts div{border-top:1px solid var(--rose);padding-top:10px}
+.facts dt{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-dark)}
+.facts dd{margin:2px 0 0;font-family:var(--display);font-size:1.35rem}
+
+/* Offers */
+#offers{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+#offers::before{content:"";position:absolute;width:640px;height:640px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(201,138,123,.35),transparent 65%)}
+#offers .eyebrow{color:var(--gold-1)}#offers .head p{color:#d9bfc0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.offer{border:1px solid rgba(240,201,180,.35);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:transform .4s,border-color .4s}
+.offer:hover{transform:translateY(-6px);border-color:var(--gold-1)}
+.offer.hot{background:linear-gradient(160deg,var(--rose),var(--rose-dark));border-color:transparent}
+.tag{align-self:flex-start;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(240,201,180,.18);color:var(--gold-1)}
+.offer h3{font-size:2rem}
+.price{font-family:var(--display);font-size:2.6rem;line-height:1}
+.price s{font-size:1.2rem;opacity:.6;margin-left:8px}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:300;font-size:.96rem;color:#ecd8d3}
+.offer li::before{content:"✦";color:var(--gold-1);margin-right:10px;font-size:.7rem}
+.offer .btn{margin-top:auto}
+.offer:not(.hot) .btn{background:transparent;border:1px solid var(--gold-1);color:var(--gold-1);box-shadow:none}
+.offer:not(.hot) .btn:hover{background:rgba(240,201,180,.14)}
+.offer.hot .btn{background:var(--cream);color:var(--rose-dark);box-shadow:none}
+.fine{margin-top:26px;font-size:.8rem;color:#c9a9aa;position:relative}
+
+/* CTA + footer */
+.final{position:relative;height:240vh;height:240svh;text-align:center;color:var(--cream);background:var(--ink)}
+.final-stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);height:calc(100vh - 68px - env(safe-area-inset-top,0px));height:calc(100svh - 68px - env(safe-area-inset-top,0px));overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center}
+.final-media{position:absolute;inset:0;z-index:-2}
+.final-media video{display:block;width:100%;height:100%;object-fit:cover}
+.final-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(59,35,40,.6),rgba(59,35,40,.15) 80%)}
+.final .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.final .eyebrow{color:var(--gold-1)}
+.final h2{font-size:clamp(2.6rem,6.4vw,4.8rem);max-width:14ch}
+.final p{max-width:44ch;font-weight:300;color:#f3dfda}
+.final .btn{background:var(--cream);color:var(--rose-dark);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.final .btn:hover{background:#fff}
+footer{background:var(--cream-2);padding-block:56px 40px;font-size:.92rem;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+.foot h4{font-family:var(--display);font-size:1.4rem;margin:0 0 8px;color:var(--ink);font-weight:600}
+.foot p{margin-bottom:4px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem}
+
+/* Floating mobile Book Now */
+.dock{display:none;position:fixed;z-index:55;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(251,243,234,.95) 40%)}
+.dock .btn{width:100%}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(59,35,40,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.sheet{width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:var(--cream);border-radius:26px;padding:34px clamp(20px,4vw,38px);position:relative;animation:rise .5s both}
+.sheet h3{font-size:2.3rem;margin-bottom:6px}
+.sheet>p{color:var(--muted);font-weight:300;margin-bottom:22px}
+.x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:1.2rem;color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-dark)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:#fff9f4;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+.done{display:grid;gap:14px}
+.done[hidden]{display:none}
+.summary{white-space:pre-wrap;background:#fff9f4;border:1px dashed var(--rose);border-radius:14px;padding:16px;font-size:.95rem}
+
+@media (max-width:900px){
+  .svc,.offers{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;gap:26px}
+  .foot{grid-template-columns:1fr 1fr}.foot>:first-child{grid-column:1/-1}
+  .gal{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:130px}
+  .t1{grid-column:span 6;grid-row:span 3}.t2,.t5{grid-column:span 3;grid-row:span 2}.t3,.t4{grid-column:span 3;grid-row:span 2}.t6{grid-column:span 6;grid-row:span 1}
+  section{padding-block:76px}
+}
+@media (max-width:1020px){
+  .burger{display:inline-flex}
+  nav.links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);padding:8px max(16px,env(safe-area-inset-left,0px)) 20px;box-shadow:0 20px 30px -20px rgba(143,75,87,.5);display:none}
+  nav.links.open{display:flex}
+  nav.links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  nav.links .btn{margin-top:14px;border:0}
+}
+@media (max-width:760px){
+  .dock{display:block}
+  .hero-stage{flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .hero-media{position:relative;flex:none;width:100%;height:min(54vw,250px);-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent);mask-image:linear-gradient(180deg,#000 65%,transparent)}
+  .hero .meta,.hero .btn.ghost{display:none}
+  .cue{display:none}
+  .hero{background:var(--cream)}
+  .hero .wrap{padding-block:4px 24px;gap:20px;justify-content:flex-start}
+  .coll{grid-template-columns:1fr}
+  .vc{width:70%}
+  .vc.lip{transform:translate(-50%,-50%) translate(0,-108%) rotate(-2deg)}
+  .vc.brs{transform:translate(-50%,-50%) translate(0,108%) rotate(2deg)}
+  .deck{height:480px}
+  .caps{height:170px}
+  body{padding-bottom:70px}
+  form{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:520px){.foot{grid-template-columns:1fr}.hero .meta{gap:10px 18px}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .marquee div{animation:none}
+  .story{height:auto;padding-block:80px}
+  .hero,.final{height:auto}
+  .hero-stage,.final-stage{position:relative;top:0}
+  .final-stage{padding-block:100px}
+  .stage{position:relative;height:auto;top:0}
+  .caps{height:auto;display:grid;gap:18px;margin-bottom:10px}
+  .cap{position:static;opacity:1;transform:none}
+}
+</style>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home">Rosé Atelier <small>Makeup Studio</small></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="links" id="menu">
+      <a href="#services">Services</a>
+      <a href="#collection">Collection</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#styles">Styles</a>
+      <a href="#offers">Offers</a>
+      <a class="btn small" href="#book" data-book>Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<div class="hero" id="hero">
+  <div class="hero-stage">
+    <div class="hero-media" aria-hidden="true"><video muted playsinline preload="auto" poster="media/compact.jpg" data-scrub><source src="media/compact.mp4" type="video/mp4"></video></div>
+    <div class="wrap">
+      <span class="eyebrow">Bridal · Party · Editorial makeup</span>
+      <h1>Where every face becomes <em>luminous</em></h1>
+      <p class="lede">Private studio sessions and on-location artistry, from soft bridal skin to full glam, finished with rose-toned precision.</p>
+      <div class="cta">
+        <a class="btn" href="#book" data-book>Book Now</a>
+        <a class="btn ghost" href="#story">Watch the ritual</a>
+      </div>
+      <div class="meta"><span>Trial sessions</span><span>Cruelty-free products</span><span>Home visits</span></div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true">Scroll to open</div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Bridal glam</span><span>Mehndi looks</span><span>Soft glam</span><span>Walima makeup</span><span>Editorial shoots</span><span>Hair &amp; dupatta setting</span>
+  <span>Bridal glam</span><span>Mehndi looks</span><span>Soft glam</span><span>Walima makeup</span><span>Editorial shoots</span><span>Hair &amp; dupatta setting</span>
+</div></div>
+
+<section class="story" id="story" aria-label="From compact to full face">
+  <div class="stage wrap">
+    <div class="caps" id="caps">
+      <div class="cap on"><span class="eyebrow">Powder</span><h2>The compact opens</h2><p>A veil of rose powder evens the skin before any colour goes on.</p></div>
+      <div class="cap"><span class="eyebrow">Colour</span><h2>The lip glides in</h2><p>Satin colour, chosen to sit beside your outfit and your jewellery.</p></div>
+      <div class="cap"><span class="eyebrow">Finish</span><h2>The brush sets the glow</h2><p>Soft diffused edges so the look stays luminous in photos and in person.</p></div>
+    </div>
+    <div class="deck" id="deck">
+      <figure class="vc brs" id="vbrs"><video muted playsinline preload="auto" poster="media/brush.jpg" data-scrub><source src="media/brush.mp4" type="video/mp4"></video><figcaption>Brush</figcaption></figure>
+      <figure class="vc lip" id="vlip"><video muted playsinline preload="auto" poster="media/lipstick.jpg" data-scrub><source src="media/lipstick.mp4" type="video/mp4"></video><figcaption>Lip</figcaption></figure>
+      <figure class="vc cmp" id="vcmp"><video muted playsinline preload="auto" poster="media/compact.jpg" data-scrub><source src="media/compact.mp4" type="video/mp4"></video><figcaption>Powder</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="services"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Services</span><h2>Crafted for the day you will remember</h2><p>Every booking starts with a skin consultation, so the finish suits your skin tone, your outfit and the lighting of your event.</p></div>
+  <div class="svc">
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.2 5.3L20 9l-4.3 3.8L17 18.5 12 15.6 7 18.5l1.3-5.7L4 9l5.8-.7z"/></svg></div><h3>Bridal makeup</h3><p>Long-wear base, airbrush option, lashes, and a touch-up kit for the night. Includes a full trial.</p><div class="row"><span>4 hrs</span><span>from PKR 45,000</span></div></article>
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.400-7 10-7 10z"/></svg></div><h3>Party &amp; event glam</h3><p>Mehndi, sangeet, dinners and shoots. Camera-ready colour and a finish that holds through photos.</p><div class="row"><span>90 min</span><span>from PKR 12,000</span></div></article>
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 20c0-6 3-10 7-10s7 4 7 10M12 10V4M9 6l3-2 3 2"/></svg></div><h3>Hair &amp; dupatta styling</h3><p>Soft waves, buns and braids, plus dupatta and jewellery setting so the look is complete.</p><div class="row"><span>60 min</span><span>from PKR 7,000</span></div></article>
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M8 12c1.500 2 2.500 3 4 3s2.500-1 4-3"/></svg></div><h3>Skin prep facial</h3><p>Hydrating pre-event facial that smooths the canvas. Best booked 2 to 3 days before the event.</p><div class="row"><span>75 min</span><span>from PKR 8,500</span></div></article>
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12c3-5 6-7 9-7s6 2 9 7c-3 5-6 7-9 7s-6-2-9-7z"/><circle cx="12" cy="12" r="2.500"/></svg></div><h3>Lashes &amp; brows</h3><p>Individual or strip lashes, brow shaping and tint, tailored to your eye shape.</p><div class="row"><span>45 min</span><span>from PKR 4,500</span></div></article>
+    <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l5-5m0 0l6-9 3 3-9 6zM16 5l3 3"/></svg></div><h3>Makeup lessons</h3><p>One-to-one lesson with your own products. Learn the base, the eye and the lip you will actually use.</p><div class="row"><span>2 hrs</span><span>from PKR 15,000</span></div></article>
+  </div>
+</div></section>
+
+<section id="collection"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Collection</span><h2>The pieces we reach for</h2><p>Two studio favourites, in motion. Both are used across our bridal and party looks.</p></div>
+  <div class="coll">
+    <article class="pc reveal"><div class="media"><video muted playsinline preload="auto" poster="media/polish.jpg" data-scrub><source src="media/polish.mp4" type="video/mp4"></video><span class="tagc">Nail lacquer</span></div><div class="body"><h3>Rose Quartz Lacquer</h3><p>A creamy rosewood shade with a glassy finish that stays chip-free through a wedding week.</p><span class="used">Used in Bridal · Mehndi · Walima</span><a class="btn small" href="#book" data-book data-style="Bridal">Try it at your session</a></div></article>
+    <article class="pc reveal"><div class="media"><video muted playsinline preload="auto" poster="media/lipstick.jpg" data-scrub><source src="media/lipstick.mp4" type="video/mp4"></video><span class="tagc">Lipstick</span></div><div class="body"><h3>Mauve Silk Lip</h3><p>A muted mauve-nude with a satin finish. Flatters warm and neutral undertones and layers well for evening.</p><span class="used">Used in Soft glam · Party · Editorial</span><a class="btn small" href="#book" data-book data-style="Soft glam">Try it at your session</a></div></article>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Gallery</span><h2>A few of our favourite faces</h2><p>Each look is named after its signature shade. Ask for any of them by name.</p></div>
+  <div class="gal">
+    <figure class="tile t1 reveal" style="margin:0;--skin:#f5cfc0;--skin2:#e8b3a2;--lip:#a73e5a;--eye:#b76e79"><span class="face"></span><span class="chips"><i style="--c:#a73e5a"></i><i style="--c:#e9b7ba"></i><i style="--c:#c98a7b"></i></span><figcaption><small>Bridal</small><h3>Rose Quartz Bride</h3></figcaption></figure>
+    <figure class="tile t2 reveal" style="margin:0;--skin:#e9bca6;--skin2:#d49a85;--lip:#5a1f2f;--eye:#3b2328"><span class="face"></span><span class="chips"><i style="--c:#5a1f2f"></i><i style="--c:#8f4b57"></i></span><figcaption><small>Evening</small><h3>Merlot Night</h3></figcaption></figure>
+    <figure class="tile t3 reveal" style="margin:0;--skin:#f8dccd;--skin2:#efc3b0;--lip:#d98e92;--eye:#e9b7ba"><span class="face"></span><span class="chips"><i style="--c:#d98e92"></i><i style="--c:#f0c9b4"></i></span><figcaption><small>Daytime</small><h3>Petal Soft</h3></figcaption></figure>
+    <figure class="tile t4 reveal" style="margin:0;--skin:#d9a58f;--skin2:#c0836d;--lip:#7b3346;--eye:#9a6a7a"><span class="face"></span><span class="chips"><i style="--c:#7b3346"></i><i style="--c:#c9a0a8"></i></span><figcaption><small>Mehndi</small><h3>Mauve Silk</h3></figcaption></figure>
+    <figure class="tile t5 reveal" style="margin:0;--skin:#edc3a7;--skin2:#d89c80;--lip:#b4543f;--eye:#c98a7b"><span class="face"></span><span class="chips"><i style="--c:#b4543f"></i><i style="--c:#f3cfa6"></i><i style="--c:#c98a7b"></i></span><figcaption><small>Walima</small><h3>Copper Glow</h3></figcaption></figure>
+    <figure class="tile t6 reveal" style="margin:0;"><span class="chips"><i style="--c:#b76e79"></i><i style="--c:#e9b7ba"></i><i style="--c:#fbe2d0"></i></span><figcaption><small>Editorial</small><h3>Blush Gradient Study</h3></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="styles"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Styles</span><h2>Choose your finish</h2><p>Four signature styles. We blend them freely once we have seen your outfit.</p></div>
+  <div class="tabs" role="tablist" aria-label="Makeup styles">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Bridal</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Soft glam</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Party</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Editorial</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+    <div class="swatch" style="--sw:linear-gradient(135deg,#f6dcd9,#e9b7ba 55%,#c98a7b)"><div class="shades"><span><i style="--c:#a73e5a"></i>Rose Quartz lip</span><span><i style="--c:#c98a7b"></i>Copper lid</span></div></div>
+    <div><h3>Bridal</h3><p>Radiant skin, defined eyes and a lip that survives hours of hugs. Built to look as good at the nikah as in the 11pm photos.</p><dl class="facts"><div><dt>Finish</dt><dd>Satin</dd></div><div><dt>Wear</dt><dd>14 hrs</dd></div><div><dt>Trial</dt><dd>Included</dd></div></dl><a class="btn" href="#book" data-book data-style="Bridal">Book this style</a></div>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+    <div class="swatch" style="--sw:linear-gradient(135deg,#fbe2d0,#f0c9b4 50%,#e9b7ba)"><div class="shades"><span><i style="--c:#d98e92"></i>Petal Soft cheek</span><span><i style="--c:#f0c9b4"></i>Champagne lid</span></div></div>
+    <div><h3>Soft glam</h3><p>Diffused edges, peachy-rose warmth and a skin-first base. The one for birthdays, dinners and graduation days.</p><dl class="facts"><div><dt>Finish</dt><dd>Dewy</dd></div><div><dt>Wear</dt><dd>8 hrs</dd></div><div><dt>Time</dt><dd>75 min</dd></div></dl><a class="btn" href="#book" data-book data-style="Soft glam">Book this style</a></div>
+  </div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <div class="swatch" style="--sw:linear-gradient(135deg,#8f4b57,#b76e79 55%,#e9b7ba)"><div class="shades"><span><i style="--c:#5a1f2f"></i>Merlot lip</span><span><i style="--c:#e9b7ba"></i>Rose shimmer</span></div></div>
+    <div><h3>Party</h3><p>Sharper liner, sculpted cheeks and a shimmer that catches stage and string lights. Made for mehndi and sangeet nights.</p><dl class="facts"><div><dt>Finish</dt><dd>Glow</dd></div><div><dt>Wear</dt><dd>10 hrs</dd></div><div><dt>Time</dt><dd>90 min</dd></div></dl><a class="btn" href="#book" data-book data-style="Party">Book this style</a></div>
+  </div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <div class="swatch" style="--sw:linear-gradient(135deg,#c9a0a8,#9a6a7a 55%,#3b2328)"><div class="shades"><span><i style="--c:#9a6a7a"></i>Mauve Silk wash</span><span><i style="--c:#3b2328"></i>Graphic liner</span></div></div>
+    <div><h3>Editorial</h3><p>Colour-blocked lids, bare skin and one bold idea. For portfolios, brand shoots and campaigns, with a free pre-shoot moodboard call.</p><dl class="facts"><div><dt>Finish</dt><dd>Matte</dd></div><div><dt>Wear</dt><dd>Shoot day</dd></div><div><dt>Time</dt><dd>2 hrs</dd></div></dl><a class="btn" href="#book" data-book data-style="Editorial">Book this style</a></div>
+  </div>
+</div></section>
+
+<section id="offers"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Offers</span><h2>Seasonal bundles</h2><p>Wedding season fills quickly. These packages hold their price when booked at least three weeks ahead.</p></div>
+  <div class="offers">
+    <article class="offer reveal"><span class="tag">Weekday</span><h3>Glow Hour</h3><div class="price">PKR 9,500 <s>12,000</s></div><ul><li>Party makeup, Monday to Thursday</li><li>Lashes included</li><li>Quick hair set</li></ul><a class="btn" href="#book" data-book data-style="Party">Claim offer</a></article>
+    <article class="offer hot reveal"><span class="tag">Most booked</span><h3>Bridal Bundle</h3><div class="price">PKR 58,000 <s>68,000</s></div><ul><li>Bridal makeup plus full trial</li><li>Hair, dupatta and jewellery setting</li><li>Skin prep facial 3 days before</li><li>Touch-up kit to take home</li></ul><a class="btn" href="#book" data-book data-style="Bridal">Claim offer</a></article>
+    <article class="offer reveal"><span class="tag">Group of 3</span><h3>Mehndi Trio</h3><div class="price">PKR 31,000 <s>36,000</s></div><ul><li>Three party looks, same venue</li><li>Lashes and hair for all three</li><li>Free travel within the city</li></ul><a class="btn" href="#book" data-book data-style="Party">Claim offer</a></article>
+  </div>
+  <p class="fine">Prices on this page are sample figures. Replace them with your own studio rates.</p>
+</div></section>
+
+<div class="final" id="book-cta">
+  <div class="final-stage">
+    <div class="final-media" aria-hidden="true"><video muted playsinline preload="auto" poster="media/all.jpg" data-scrub><source src="media/all.mp4" type="video/mp4"></video></div>
+    <div class="wrap">
+      <span class="eyebrow">Reserve your date</span>
+      <h2>Four essentials, one glow</h2>
+      <p>Powder, colour, lacquer and brush, chosen for your skin before your session begins.</p>
+      <a class="btn" href="#book" data-book>Book Now</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><h4>Rosé Atelier</h4><p>Luxury makeup studio for brides, parties and shoots.</p></div>
+    <div><h4>Studio hours</h4><p>Mon to Sat, 10am to 8pm</p><p>Sunday by appointment</p></div>
+    <div><h4>Contact</h4><p>+92 300 000 0000</p><p>hello@roseatelier.example</p><p>Your studio address here</p></div>
+  </div>
+  <p class="legal">© 2026 Rosé Atelier. Placeholder contact details, replace before launch.</p>
+</div></footer>
+
+<div class="dock"><a class="btn" href="#book" data-book>Book Now</a></div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <button class="x" id="close" aria-label="Close booking form">×</button>
+    <div id="formview">
+      <h3 id="mt">Book your session</h3>
+      <p>Tell us what you need and we will confirm the slot.</p>
+      <form id="bookform" novalidate>
+        <div class="f"><label for="nm">Your name</label><input id="nm" name="name" required autocomplete="name"></div>
+        <div class="f"><label for="ph">Phone / WhatsApp</label><input id="ph" name="phone" required inputmode="tel" autocomplete="tel"></div>
+        <div class="f"><label for="sv">Service</label><select id="sv"><option>Bridal makeup</option><option>Party &amp; event glam</option><option>Hair &amp; dupatta styling</option><option>Skin prep facial</option><option>Lashes &amp; brows</option><option>Makeup lesson</option></select></div>
+        <div class="f"><label for="st">Style</label><select id="st"><option>Bridal</option><option>Soft glam</option><option>Party</option><option>Editorial</option></select></div>
+        <div class="f"><label for="dt">Date</label><input id="dt" type="date" required></div>
+        <div class="f"><label for="lc">Where</label><select id="lc"><option>At the studio</option><option>Home visit</option></select></div>
+        <div class="f full"><label for="nt">Notes</label><textarea id="nt" rows="3" placeholder="Outfit colour, skin concerns, number of people"></textarea></div>
+        <div class="f full"><button class="btn" type="submit">Prepare my request</button></div>
+      </form>
+    </div>
+    <div class="done" id="doneview" hidden>
+      <h3>Almost there</h3>
+      <p>This demo page cannot send messages. Copy the details below and send them to the studio on WhatsApp or by phone.</p>
+      <div class="summary" id="summary"></div>
+      <button class="btn" id="copy" type="button">Copy details</button>
+      <button class="btn ghost" id="back" type="button">Edit request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr=$('#top'),burger=$('#burger'),menu=$('#menu');
+
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  $$('#menu a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+
+  var rv=$$('.reveal');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(el){io.observe(el)})}
+  else rv.forEach(function(el){el.classList.add('in')});
+
+  /* Scroll-scrubbed videos: the scroll position sets the video time */
+  var hero=$('#hero'),heroStage=$('.hero-stage'),fin=$('#book-cta'),finStage=$('.final-stage'),cue=$('#cue');
+  var story=$('#story'),stage=$('#story .stage'),cmp=$('#vcmp'),lip=$('#vlip'),brs=$('#vbrs'),caps=$$('.cap'),capsBox=$('#caps');
+  var mq=window.matchMedia('(max-width:760px)');
+  function cl(x){return Math.min(1,Math.max(0,x))}
+  function sm(x){x=cl(x);return x*x*(3-2*x)}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function runway(el,stg){var r=el.getBoundingClientRect();var t=r.height-stg.offsetHeight;return t>0?cl(-r.top/t):0}
+  var P={hero:0,story:0,fin:0};
+  var lastIdx=-1;
+  function storyUpdate(){
+    var p=P.story,v=mq.matches;
+    var sc=lerp(v?1.35:1.6,1,sm((p-.1)/.3));
+    cmp.style.transform='translate(-50%,-50%) scale('+sc+')';
+    var e1=sm((p-.32)/.4),e2=sm((p-.55)/.4);
+    var lx=v?0:-108*e1,ly=v?-108*e1:14*e1;
+    lip.style.transform='translate(-50%,-50%) translate('+lx+'%,'+ly+'%) rotate('+(-3*e1)+'deg) scale('+lerp(.55,1,e1)+')';
+    lip.style.opacity=cl(e1*2.5);
+    var bx=v?0:108*e2,by=v?108*e2:-14*e2;
+    brs.style.transform='translate(-50%,-50%) translate('+bx+'%,'+by+'%) rotate('+(3*e2)+'deg) scale('+lerp(.55,1,e2)+')';
+    brs.style.opacity=cl(e2*2.5);
+    var idx=p<.3?0:(p<.55?1:2);
+    if(idx!==lastIdx){lastIdx=idx;capsBox.classList.add('js');caps.forEach(function(c,i){c.classList.toggle('on',i===idx)})}
+  }
+  function cardProgress(v){return function(){var r=v.parentNode.getBoundingClientRect();return (innerHeight*.95-r.top)/(innerHeight*.95+r.height*.35)}}
+  var scrubs=[];
+  function add(v,get){if(!v)return;v.muted=true;v.pause();scrubs.push({v:v,get:get,cur:0,seen:false})}
+  add($('.hero-media video'),function(){return P.hero});
+  add($('video',cmp),function(){return P.story/.8});
+  add($('video',lip),function(){return (P.story-.25)/.7});
+  add($('video',brs),function(){return (P.story-.4)/.58});
+  $$('.pc .media video').forEach(function(v){add(v,cardProgress(v))});
+  add($('.final-media video'),function(){return P.fin});
+
+  var busy=false;
+  function request(){if(!busy){busy=true;requestAnimationFrame(tick)}}
+  function tick(){
+    busy=false;var again=false;
+    P.hero=reduce?.5:runway(hero,heroStage);
+    P.story=reduce?1:runway(story,stage);
+    P.fin=reduce?.5:runway(fin,finStage);
+    cue.classList.toggle('gone',P.hero>.03);
+    storyUpdate();
+    scrubs.forEach(function(s){
+      var dur=s.v.duration;if(!dur||!isFinite(dur))return;
+      var target=cl(reduce?.5:s.get())*(dur-.05);
+      if(!s.seen){s.cur=target;return}
+      var d=target-s.cur;
+      if(Math.abs(d)>.004){s.cur+=d*.22;again=true}else s.cur=target;
+      if(s.v.seeking){again=true}else if(Math.abs(s.v.currentTime-s.cur)>.02){s.v.currentTime=s.cur}
+    });
+    if(again)request();
+  }
+  if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){scrubs.forEach(function(s){if(s.v===e.target)s.seen=e.isIntersecting});});request()},{rootMargin:'200px 0px'});
+    scrubs.forEach(function(s){vo.observe(s.v)});
+  }else scrubs.forEach(function(s){s.seen=true});
+  scrubs.forEach(function(s){s.v.addEventListener('loadedmetadata',request)});
+  window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>12);request()},{passive:true});
+  window.addEventListener('resize',request);
+  request();
+
+    var tabs=$$('.tab'),panels=$$('.panel');
+  function pick(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i)});panels.forEach(function(p,j){p.hidden=j!==i})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;pick(n);tabs[n].focus()}})});
+
+  var modal=$('#modal'),fv=$('#formview'),dv=$('#doneview'),last=null;
+  var dt=$('#dt');try{var d=new Date();dt.min=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}catch(e){}
+  function open(style){last=document.activeElement;fv.hidden=false;dv.hidden=true;if(style)$('#st').value=style;modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){$('#nm').focus()},50)}
+  function close(){modal.hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus()}
+  $$('[data-book]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-style'))})});
+  $('#close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+
+  $('#bookform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=$('#nm'),ph=$('#ph'),ok=true;
+    [nm,ph,dt].forEach(function(f){var bad=!f.value.trim();f.style.borderColor=bad?'#b3261e':'';if(bad&&ok){f.focus();ok=false}});
+    if(!ok)return;
+    var t='Booking request – Rosé Atelier\nName: '+nm.value.trim()+'\nPhone: '+ph.value.trim()+'\nService: '+$('#sv').value+'\nStyle: '+$('#st').value+'\nDate: '+dt.value+'\nWhere: '+$('#lc').value+($('#nt').value.trim()?'\nNotes: '+$('#nt').value.trim():'');
+    $('#summary').textContent=t;fv.hidden=true;dv.hidden=false;$('#copy').textContent='Copy details';
+  });
+  $('#back').addEventListener('click',function(){dv.hidden=true;fv.hidden=false});
+  $('#copy').addEventListener('click',function(){
+    var b=this,txt=$('#summary').textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents($('#summary'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},sel)}catch(e){sel()}
+  });
+})();
+</script>
+
+</body></html>
